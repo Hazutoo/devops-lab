@@ -112,3 +112,8 @@ Stage 2.1: public `main` role and playbook files matched the operator's WSL copi
 ## 12 November 2026: Stage 4.5: fresh Ubuntu prebootstrap without Docker
 
 [Stage 4.5: fresh Ubuntu prebootstrap without Docker](docs/2026-11-12-fresh-ubuntu-dr-prebootstrap.md). A separate fresh Ubuntu 24.04 guest without Docker completed check mode and two normal prebootstrap runs (each 11 OK, 0 changes, 0 failures), plus fail-closed wrong-target validation. This is not unattended OS, Docker or end-to-end recovery provisioning.
+
+
+## 27 December 2026 — platform expansion
+
+- [Container platform expansion and reliability checkpoint](docs/2026-12-27-container-platform-expansion.md): DNS recovery, local TLS, expanded encrypted backup, monitoring coverage and deferred mobile DNS remediation. Historical recovery limitations remain explicit.
