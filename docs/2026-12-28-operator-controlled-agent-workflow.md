@@ -25,3 +25,7 @@ An opt-in interactive execution path and masked local credential dialog were imp
 ## Mandatory post-change reload checklist
 
 After every local agent code or tool-schema change, restart the service, refresh the MCP connector/tool definitions in ChatGPT settings, open a fresh chat with the connector selected, and verify ping and the live schema before declaring deployment complete. After every browser extension change, reload the unpacked extension in Chrome and refresh ChatGPT. Always provide the operator with the relevant management link and explicit reload instructions in the final report. Preserve all approval mechanisms.
+
+## Restart regression verification
+
+A restart previously left two tunnel process trees alive and MCP initialization failed. The restart helper now stops the scheduled task, terminates remaining matching tunnel process trees, refuses to start if any remain, and verifies exactly one tunnel after startup. A live restart on 2026-12-28 completed successfully: scheduled task Running, one tunnel, MCP ping recovered, temporary verification task removed. This verifies the restart helper, not every possible launch path. Refresh the connector after deployment and verify its live schema.
