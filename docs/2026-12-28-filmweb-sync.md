@@ -9,3 +9,7 @@ The Python code compiled and fixture-based exact-ID accept/reject tests passed. 
 ## Follow-up preflight — operator evidence (2026-12-28)
 
 The staged checksum checks and all 17 live exact catalog-ID mappings passed. The request service returned HTTP 500 for every movie-detail check; the dry-run halted before applying changes. Direct library API connectivity and the next scheduled timer activation were confirmed. Read-only download-client telemetry was unavailable. The current queue has 56 entries and approximately 243.4 GiB remaining against 300.4 GiB free on the media filesystem; capacity requires caution. The follow-up remains unapplied pending error diagnosis. No automatic transfer deletion or source changes.
+
+## Follow-up dry-run retry — passed
+
+Connectivity recovered without an observed configuration change. Operator evidence confirms a successful repeat dry-run: 17 proposed additions, one unresolved entry and no API errors or writes. Queue remainder was 242.7 GiB against 299.5 GiB free, so applying additional search requests requires capacity planning. Deployment and automated repeat verification are still pending.
