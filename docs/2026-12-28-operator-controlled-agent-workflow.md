@@ -21,3 +21,7 @@ An opt-in interactive execution path and masked local credential dialog were imp
 - VERIFIED: Offline tests used only synthetic data. Ordinary PowerShell execution returned code 0 with captured output; interactive console execution returned code 0 with empty stdout/stderr logs. A synthetic input prompt reached interactive state and subsequent cancellation produced a cancelled status with empty logs. Full keyboard interaction and timeout remain untested.
 - PENDING/BLOCKED: After initiating an operator-approved service restart, the existing connector session reported MCP initialization failure. A new session must confirm service/task health, reload the schema, and run integration tests. This is not evidence that the underlying Windows service failed. Saved code backups support rollback; automated rollback was not implemented.
 - VERIFIED: This PR was open, mergeable, two commits ahead and zero behind its base during inspection. No merge was performed.
+
+## Mandatory post-change reload checklist
+
+After every local agent code or tool-schema change, restart the service, refresh the MCP connector/tool definitions in ChatGPT settings, open a fresh chat with the connector selected, and verify ping and the live schema before declaring deployment complete. After every browser extension change, reload the unpacked extension in Chrome and refresh ChatGPT. Always provide the operator with the relevant management link and explicit reload instructions in the final report. Preserve all approval mechanisms.
