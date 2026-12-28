@@ -47,3 +47,12 @@ Supersedes earlier pending restart and keyboard-input statements above. Restart,
 - Extension manifest remains 1.5.0 with storage permission only. No Unicode replacement characters in JS files. Independent syntax and browser persistence tests remain pending.
 - No automatic extraction or transfer of generated responses will be implemented. Preserve user control and platform limits.
 - Remaining acceptance: timeout, parallel jobs, descendant cleanup, error paths, all launch paths, rollback rehearsal, full cache lifetime and browser persistence. No comprehensive security certification or production infrastructure configuration change claimed.
+
+## Watchdog and dashboard checkpoint — 2026-12-28
+
+- Isolated shortened worker timeout test passed including child cleanup; two live jobs returned separate expected outputs and exit codes 0 and 7. Simultaneous overlap was not measured.
+- Agent became unavailable; scheduled task was Ready with interruption exit status and no tunnel. Manual task start restored one tunnel and MCP ping. Root cause remains unknown.
+- Independent per-user watchdog installed, scheduled every minute, with maintenance pause, 120-second cooldown and three attempts per 15 minutes. It starts a stopped task only when no matching tunnel exists; it does not yet detect every hung tunnel. Heartbeat delivered via existing SSH, no new inbound port. Scheduled execution and heartbeat verified.
+- Existing infrastructure dashboard displays agent status beneath backup, with connector settings link and manual refresh. Backend compilation, service restart and HTTP response verified; visual placement not independently browser-tested.
+- Password-protected restart request implemented with local masked enrollment, salted PBKDF2 verifier, same-origin POST checks, rate limits and independent watchdog consumption. Unauthorized POST returned 403. Full authenticated restart and automatic failure recovery not independently verified. Operator subsequently requested simpler LAN-only restart; password removal has not been applied. Preserve mandatory MCP command approvals regardless of dashboard restart policy.
+- Pending: verify job-status file compatibility and active-job guard, request expiry/ownership and restart race handling; test end-to-end recovery, stale heartbeat, history and alerts. No claim of comprehensive security or availability.
