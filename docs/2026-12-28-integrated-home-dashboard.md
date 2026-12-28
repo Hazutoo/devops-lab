@@ -16,3 +16,9 @@ Native downloader authentication retained after redundant proxy authentication r
 Earlier encrypted snapshot retrieval and checksum validation remain valid for the earlier ten-container scope. Subsequent twelve-container configuration extension passed monitoring checks, but the newest service and dynamic dashboard state require explicit backup/recovery coverage. No new complete cold backup, full application DR, or actual workstation power operation is claimed. Next steps: reproducible deployments, credential rotation, full-scope recovery rehearsal, authorization review, common-mount hardlinks, automated browser tests and verified alert delivery.
 
 Private network details, credentials, device identifiers and household information are intentionally omitted.
+
+## Verified read-only follow-up audit — 28 December 2026
+
+Operator audit confirmed 13 running containers, two reporting healthy, active Python/systemd dashboard, successful Python syntax check and six HTTP 200 dashboard endpoints. Host had 7.6 GiB RAM (5.0 GiB available) and 307 GiB available root storage. The dashboard source was fingerprinted with SHA-256 privately; source reproducibility is not yet demonstrated.
+
+Monitoring dry-run reported 31 passing checks, zero issues and no state writes or alerts. Some successful checks printed misleading failure-oriented detail strings; diagnostic wording and check semantics require review. Timer listing showed scheduled monitoring, heartbeat, backup and maintenance; no failed systemd units listed. Fourteen encrypted repository snapshots were listed, newest from the earlier backup scope, approximately 5.3 hours old. Textual audit confirmed explicit coverage gaps for the newest media service, dynamic dashboard and local CA material. A fresh complete cold backup and isolated restore remain pending. HTTP readiness does not establish UI stability, control authorization or application-level recovery. No production changes were made.
