@@ -37,3 +37,13 @@ After connector refresh, the live powershell_start schema exposed interactive:bo
 ## Consolidated checkpoint and current acceptance status
 
 Supersedes earlier pending restart and keyboard-input statements above. Restart, connector refresh, live interactive schema and synthetic keyboard input are verified. Offline cancellation and short synthetic cache expiry passed; live cancellation, full timeout, production cache lifetime, credential isolation and extension persistence/syntax remain unverified. Correction: the earlier recursive-lock deadlock was not reproduced; the lock change is preventive hardening, not a demonstrated defect fix. Review sudo stdin handling before relying on credential isolation. No automated rollback or universal single-instance launch guarantee exists. No production homelab changes or secrets are included. Keep existing approval controls and review workflow.
+
+## Follow-up acceptance — 2026-12-28
+
+- Verified offline synthetic transport, explicit cache lock and denial without SSH execution.
+- Hardened privileged wrapper by closing inherited stdin before executing the script pipeline; Python compilation and regression tests passed. Live benign root command returned UID 0 and EOF on script stdin, exit 0; cache explicitly locked afterward. This is defense in depth, not isolation against arbitrary approved root code.
+- Controlled restart completed with one tunnel, running task, recovered MCP ping and temporary restart task cleanup. Live interactive schema available.
+- Live interactive cancellation returned cancelled, exit 1, empty stdout/stderr and zero offsets.
+- Extension manifest remains 1.5.0 with storage permission only. No Unicode replacement characters in JS files. Independent syntax and browser persistence tests remain pending.
+- No automatic extraction or transfer of generated responses will be implemented. Preserve user control and platform limits.
+- Remaining acceptance: timeout, parallel jobs, descendant cleanup, error paths, all launch paths, rollback rehearsal, full cache lifetime and browser persistence. No comprehensive security certification or production infrastructure configuration change claimed.
