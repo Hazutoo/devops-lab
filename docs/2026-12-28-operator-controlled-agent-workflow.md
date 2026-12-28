@@ -33,3 +33,7 @@ A restart previously left two tunnel process trees alive and MCP initialization 
 ## Live interactive input verification
 
 After connector refresh, the live powershell_start schema exposed interactive:boolean. Both a harmless interactive smoke test and an operator-entered non-secret TEST challenge completed with exit code 0 and zero captured stdout/stderr bytes. This confirms local keyboard input and absence of captured console output for these tests; it does not certify all secret handling paths.
+
+## Consolidated checkpoint and current acceptance status
+
+Supersedes earlier pending restart and keyboard-input statements above. Restart, connector refresh, live interactive schema and synthetic keyboard input are verified. Offline cancellation and short synthetic cache expiry passed; live cancellation, full timeout, production cache lifetime, credential isolation and extension persistence/syntax remain unverified. Correction: the earlier recursive-lock deadlock was not reproduced; the lock change is preventive hardening, not a demonstrated defect fix. Review sudo stdin handling before relying on credential isolation. No automated rollback or universal single-instance launch guarantee exists. No production homelab changes or secrets are included. Keep existing approval controls and review workflow.
