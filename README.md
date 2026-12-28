@@ -121,3 +121,7 @@ Stage 2.1: public `main` role and playbook files matched the operator's WSL copi
 ## 28 December 2026 — operator automation checkpoint
 
 [Local automation workflow and verification boundaries](docs/2026-12-28-operator-controlled-agent-workflow.md) — editable browser prompts verified by operator confirmation; interactive local execution changes remain pending runtime validation.
+
+## 28 December 2026 — CallMux and dashboard reliability
+
+- [CallMux, infrastructure dashboard and watchdog checkpoint](docs/2026-12-28-callmux-dashboard-watchdog.md): verified parallel ping, dashboard layout and hidden watchdog launcher; visual validation remains pending.
