@@ -13,3 +13,7 @@ The staged checksum checks and all 17 live exact catalog-ID mappings passed. The
 ## Follow-up dry-run retry — passed
 
 Connectivity recovered without an observed configuration change. Operator evidence confirms a successful repeat dry-run: 17 proposed additions, one unresolved entry and no API errors or writes. Queue remainder was 242.7 GiB against 299.5 GiB free, so applying additional search requests requires capacity planning. Deployment and automated repeat verification are still pending.
+
+## Overnight handover
+
+A later status-only request timed out at the media catalog's movie-list endpoint after the staged checksums passed. No refreshed report or follow-up deployment is confirmed. Earlier connectivity checks and dry-run results remain valid historical evidence, not current service-health guarantees. Next steps are bounded read-only health checks, authenticated read-only download-client telemetry, report verification, and a conservative disk-admission policy accounting for new items and import overhead. Queue deletion, automatic reacquisition, source-policy changes and restarts have not been performed. Existing scheduled job remains unchanged by the follow-up.
