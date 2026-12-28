@@ -117,3 +117,7 @@ Stage 2.1: public `main` role and playbook files matched the operator's WSL copi
 ## 27 December 2026 — platform expansion
 
 - [Container platform expansion and reliability checkpoint](docs/2026-12-27-container-platform-expansion.md): DNS recovery, local TLS, expanded encrypted backup, monitoring coverage and deferred mobile DNS remediation. Historical recovery limitations remain explicit.
+
+## 28 December 2026 — operator automation checkpoint
+
+[Local automation workflow and verification boundaries](docs/2026-12-28-operator-controlled-agent-workflow.md) — editable browser prompts verified by operator confirmation; interactive local execution changes remain pending runtime validation.
