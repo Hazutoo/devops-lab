@@ -1,0 +1,3 @@
+# Reversible cellular WAN troubleshooting
+
+Use a wired baseline and compare supported radio configurations, signal quality, throughput, idle and loaded latency. Require operator approval and local interactive authentication. Preserve original configuration, use bounded rollback and verify readback. A watchdog is not a guarantee against power loss or concurrent writes. Keep identifiers and credentials out of public logs. A local case showed improved throughput with a better LTE anchor and automatic 5G mode; different speed-test providers are not directly comparable. Application-level root cause remained unconfirmed. Verify actual streaming and peak-hour stability before closing the incident.
