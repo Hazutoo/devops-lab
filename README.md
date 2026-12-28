@@ -117,3 +117,7 @@ Stage 2.1: public `main` role and playbook files matched the operator's WSL copi
 ## 27 December 2026 — platform expansion
 
 - [Container platform expansion and reliability checkpoint](docs/2026-12-27-container-platform-expansion.md): DNS recovery, local TLS, expanded encrypted backup, monitoring coverage and deferred mobile DNS remediation. Historical recovery limitations remain explicit.
+
+## 28 December 2026 — CallMux and dashboard reliability
+
+- [CallMux, infrastructure dashboard and watchdog checkpoint](docs/2026-12-28-callmux-dashboard-watchdog.md): verified parallel ping, dashboard layout and hidden watchdog launcher; visual validation remains pending.
