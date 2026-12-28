@@ -12,3 +12,12 @@ Back up the extension directory, edit the prompt UI and storage wiring, validate
 
 ## Local execution boundary
 An opt-in interactive execution path and masked local credential dialog were implemented on disk in a separate operator-approved automation service. Python compilation passed, but restart, functional behavior, cancellation, timeout and credential isolation have not been verified. This is partial implementation, not a security certification. Test with synthetic secrets before relying on it. No infrastructure identifiers, credentials, raw logs or private paths are published.
+
+## Follow-up validation — 2026-12-28
+
+- VERIFIED: The existing operator-approved automation service exposed eight MCP tools before restart, but its active asynchronous command schema had not yet reloaded the new optional interactive flag.
+- VERIFIED: No active jobs were found before restarting. Backups of the changed local source files were created.
+- IMPLEMENTED: Corrected a cache-expiration timer deadlock and adjusted the audit record format to avoid storing full command text in future audit events. Historical audit data remains untouched. These improvements do not establish comprehensive credential isolation.
+- VERIFIED: Offline tests used only synthetic data. Ordinary PowerShell execution returned code 0 with captured output; interactive console execution returned code 0 with empty stdout/stderr logs. A synthetic input prompt reached interactive state and subsequent cancellation produced a cancelled status with empty logs. Full keyboard interaction and timeout remain untested.
+- PENDING/BLOCKED: After initiating an operator-approved service restart, the existing connector session reported MCP initialization failure. A new session must confirm service/task health, reload the schema, and run integration tests. This is not evidence that the underlying Windows service failed. Saved code backups support rollback; automated rollback was not implemented.
+- VERIFIED: This PR was open, mergeable, two commits ahead and zero behind its base during inspection. No merge was performed.
