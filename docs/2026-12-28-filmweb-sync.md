@@ -1,0 +1,7 @@
+# Media watchlist integration — checkpoint (2026-12-28)
+
+A dedicated systemd oneshot and recurring timer integrate a public watchlist with an existing media catalog. The initial operator-run job reported 81 unique items, 61 newly monitored entries with search requested, 2 existing entries and 18 pending metadata review. The service completed successfully. Monitoring/search dispatch is not equivalent to download completion or media-library import.
+
+A follow-up was prepared for the outstanding metadata cases: 17 candidate exact catalog-ID mappings, with one remaining unresolved. The design keeps the existing deduplication and scheduler, checks installed-code identity, backs up state before modifying the job, and adds a read-only status report. Actual deployment and the postflight queue, storage and library checks remain pending. The status report separates monitored/queued items from files visible in the media library; uncertain or stalled transfers are review-only. Queued jobs with no connected peers are not automatically treated as failed. No source configuration, containers or active transfers are changed.
+
+The Python code compiled and fixture-based exact-ID accept/reject tests passed. Remote execution and periodic repeat verification remain pending. Only authorized material may be obtained from configured sources. No environment-specific values, account names, credentials or private paths are published here.
