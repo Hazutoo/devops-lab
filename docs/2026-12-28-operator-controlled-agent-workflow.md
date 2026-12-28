@@ -29,3 +29,7 @@ After every local agent code or tool-schema change, restart the service, refresh
 ## Restart regression verification
 
 A restart previously left two tunnel process trees alive and MCP initialization failed. The restart helper now stops the scheduled task, terminates remaining matching tunnel process trees, refuses to start if any remain, and verifies exactly one tunnel after startup. A live restart on 2026-12-28 completed successfully: scheduled task Running, one tunnel, MCP ping recovered, temporary verification task removed. This verifies the restart helper, not every possible launch path. Refresh the connector after deployment and verify its live schema.
+
+## Live interactive input verification
+
+After connector refresh, the live powershell_start schema exposed interactive:boolean. Both a harmless interactive smoke test and an operator-entered non-secret TEST challenge completed with exit code 0 and zero captured stdout/stderr bytes. This confirms local keyboard input and absence of captured console output for these tests; it does not certify all secret handling paths.
