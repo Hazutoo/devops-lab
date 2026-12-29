@@ -1,0 +1,3 @@
+# Tuya registry cleanup — 29 December 2026
+
+Supersedes the pending second-device identification in the dehumidifier migration note. User confirmed four physical Tuya sockets; two unavailable registry devices were stale aliases. Removed two stale devices and four entities after dependency audit. Renamed living-room light switch and USB and dehumidifier USB; retained dishwasher entity IDs to preserve energy helpers and audio IDs unchanged. Configuration validation and HTTP readiness passed; post-restart registry verified exactly four Tuya devices, no stale devices, all four main switches reporting on/off. No physical relay cycle forced during cleanup.
