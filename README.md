@@ -128,3 +128,4 @@ Stage 2.1: public `main` role and playbook files matched the operator's WSL copi
 
 ## 30 December 2026 — reliability audit and backup recovery
 [Smart-home reliability and backup recovery](docs/2026-12-30-ha-reliability-and-backup-recovery.md): verified encrypted backup and automatic cold recovery of 11 scoped services; full restore remains pending.
+- [Reversible cellular WAN troubleshooting](docs/cellular-wan-troubleshooting.md)
