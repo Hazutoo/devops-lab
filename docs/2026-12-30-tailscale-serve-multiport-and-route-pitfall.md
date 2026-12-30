@@ -60,6 +60,29 @@ iifname != "lo" meta l4proto tcp tcp dport 18555 counter drop
 
 Safety workflow that caught a real bug: backup file → python insertion anchored on an exact line → `nft -c -f` syntax validation → load only on success, auto-restore backup on failure. **First attempt failed** because the anchor assumed `priority - 10` while the file contained `priority -10`; the fail-safe left the file untouched and the reload a no-op. Lesson: verify anchor bytes with `grep -n <pattern> file | cat -A` (tabs vs spaces) before scripted edits. Loopback traffic stays open (`iifname != "lo"`), so the integration keeps working internally; external probes change from "refused" to "timeout" (drop), which is the intended signal.
 
+## Pattern: reverse-proxy scheme redirects for apps that ignore X-Forwarded-Proto
+
+**Observed (2026-12, Servarr Radarr/Sonarr):** login redirects came back as `302 Location: http://host:PORT/login` even when the client connected over HTTPS and even when the upstream proxy set `X-Forwarded-Proto: https` (verified both directly and through nginx). Behind a TLS-only proxy (e.g. Tailscale Serve, or an nginx that listens only on :443) the browser follows the http redirect into a dead end (TLS port answers plain HTTP with 400; no :80 listener at all).
+
+**Fix pattern (small, contained):** a loopback-only nginx shim per affected app:
+
+```
+server {
+    listen 127.0.0.1:8846;
+    location / {
+        proxy_pass http://127.0.0.1:7878;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_redirect http://<public-host>:8446/ https://<public-host>:8446/;
+        # + websocket headers, buffering off
+    }
+}
+```
+
+Point the TLS-terminating proxy (Serve) at the shim instead of the app. `proxy_redirect` rewrites the app's http Location headers to https; the app itself needs no changes. Validate with `nginx -t` and reload (HUP), keep a config backup, and verify with `curl -w '%{http_code} %{redirect_url}'` that the redirect scheme is https and the login page returns 200. The same one-line `proxy_redirect` can fix LAN vhosts of the same app.
+
+**Cheaper alternative** when only entry-point navigation matters: link tiles/bookmarks directly to `/login` (the app serves it fine over https); server-side redirects elsewhere may still emit http.
+
 ## Takeaways
 
 1. Source-based proxy ACLs + advertised routes are a fragile combination — audit which interface actually carries local traffic.
