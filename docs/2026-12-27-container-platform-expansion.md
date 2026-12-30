@@ -24,3 +24,6 @@ Later configuration expansion to 12 containers passed syntax checks and 31/31 mo
 - Make standalone deployments reproducible and dashboard metrics dynamic.
 
 This dated checkpoint distinguishes observed tests from proposed work; it does not claim complete disaster recovery or production failover.
+
+## 30 December follow-up
+The later [reliability audit and backup recovery](2026-12-30-ha-reliability-and-backup-recovery.md) verified a new encrypted snapshot and actual automatic restart of all 11 scoped active services after removing a retired DNS container from the lifecycle list while retaining its data. Full expanded-stack coverage and isolated restore remain pending.
